@@ -158,11 +158,11 @@ class ZTEScannerEntity(ScannerEntity):
         self._connected = True
         self._hostname = device.get('HostName') or self._hostname
         self._ip_address = device.get('IPAddress')
-        if self.hass is not None:  # Guard against updates before registration or after removal
+        if self.hass is not None and self.enabled:
             self.async_write_ha_state()
 
     def mark_disconnected(self):
         """Mark a previously-seen device as no longer connected."""
         self._connected = False
-        if self.hass is not None:  # Guard against updates before registration or after removal
+        if self.hass is not None and self.enabled:
             self.async_write_ha_state()
